@@ -1,0 +1,12 @@
+# Build output
+dist/
+
+# OS / editor cruft
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Node (only used by dev scripts; no installed deps are committed)
+node_modules/
+npm-debug.log*

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="app-head">
+    <div class="logo">PDF</div>
+    <div>
+      <h1>PagePDF</h1>
+      <p class="sub">Save this page as a professional PDF</p>
+    </div>
+  </header>
+
+  <div class="modes" role="tablist">
+    <button class="mode active" data-mode="print" type="button">
+      <span class="mode-title">Print quality</span>
+      <span class="mode-desc">Selectable text · crisp</span>
+    </button>
+    <button class="mode" data-mode="screenshot" type="button">
+      <span class="mode-title">Full screenshot</span>
+      <span class="mode-desc">Pixel-perfect · visual</span>
+    </button>
+  </div>
+
+  <div class="fields">
+    <label class="field">
+      <span>Header title</span>
+      <input id="headerText" type="text" placeholder="Page title" />
+    </label>
+
+    <div class="row">
+      <label class="field">
+        <span>Paper</span>
+        <select id="paper">
+          <option value="Letter">Letter</option>
+          <option value="A4" selected>A4</option>
+          <option value="Legal">Legal</option>
+        </select>
+      </label>
+      <label class="field" data-only="print">
+        <span>Orientation</span>
+        <select id="orientation">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="checks">
+      <label class="check"><input type="checkbox" id="showDate" checked /> Date &amp; time stamp</label>
+      <label class="check"><input type="checkbox" id="showUrl" checked /> Page URL</label>
+      <label class="check"><input type="checkbox" id="showPages" checked /> Page numbers</label>
+    </div>
+  </div>
+
+  <button id="create" class="primary" type="button">Create PDF</button>
+  <p id="status" class="status"></p>
+
+  <p class="hint" data-only="screenshot" hidden>
+    Screenshot mode briefly attaches the debugger to capture the full scrolling page.
+    Chrome may show a yellow banner — that is expected and disappears when done.
+  </p>
+
+  <p class="hint" data-only="print" hidden>
+    Print mode generates a selectable-text PDF with the footer (date/time, URL,
+    Page X of Y) on every page and saves it to your Downloads. It briefly attaches
+    the debugger — Chrome may flash a yellow banner; that is expected.
+  </p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
